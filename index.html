@@ -2,86 +2,140 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=402, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#000">
-<title>Accounts UI Prototype</title>
+<title>Accounts Prototype</title>
 <style>
-:root{--bg:#000;--card:#1c1c1d;--muted:#aaaab0;--blue:#63aaf8;--green:#55c69b}
+:root{--black:#050505;--ink:#111;--muted:#777;--paper:#f0f0f2;--card:#fff;--blue:#0874d1;--green:#176b59}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",sans-serif}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:#000;color:#fff}
 button,input,select{font:inherit}
-#app{position:relative;width:402px;height:874px;margin:0 auto;background:#000;overflow:hidden}
-@media(min-width:403px){#app{margin-top:max(0px,calc((100dvh - 874px)/2))}}
-.header{position:absolute;left:0;top:0;width:402px;height:70px;z-index:20}.header.detailHidden{display:none}
-.circle{position:absolute;top:0;width:43px;height:43px;border-radius:50%;background:#19191a;border:1px solid #2d2d2f;display:grid;place-items:center;color:#f4f4f4}
-.profile{left:17px;font-size:25px;cursor:pointer}.bell{right:76px;font-size:23px}.lock{right:17px;font-size:23px}
-.headerTitle{position:absolute;top:10px;left:0;width:402px;text-align:center;font-size:27px;line-height:32px;font-weight:600;letter-spacing:-.5px}
-#accountsScreen{position:absolute;left:16px;top:70px;width:370px}
-.account{width:370px;height:96px;margin-bottom:8px;border-radius:32px;background:var(--card);padding:10px;display:flex;align-items:center;cursor:pointer}
-.art{width:64px;height:64px;flex:0 0 64px;border-radius:50%;object-fit:cover}.info{margin-left:17px;min-width:0}
-.name{font-size:18px;line-height:20px;font-weight:400;white-space:nowrap}.amount{font-size:23px;line-height:26px;font-weight:400;letter-spacing:-.6px;white-space:nowrap}.available{font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap}.chevron{margin-left:auto;color:#777;font-size:30px;line-height:1;font-weight:200}
-.bottomNav{position:absolute;left:22px;top:730px;width:358px;height:60px;border-radius:31px;background:#1c1c1d;border:1px solid #38383a;padding:3px;display:flex;z-index:30}
-.tab{flex:1;height:52px;border:0;background:transparent;border-radius:27px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:0;cursor:pointer}.tab.selected{background:#3a3a3a;color:var(--blue)}.ico{font-size:23px;line-height:23px}.label{font-size:11px;line-height:13px;font-weight:500}
-.screen{display:none;position:absolute;left:0;top:0;width:402px;height:791px;padding:0 17px;overflow:hidden;background:#000;z-index:5}.screen.show{display:block}
-.txScroll{position:absolute;left:0;right:0;top:70px;bottom:0;overflow-y:auto;padding:0 17px 110px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.txScroll::-webkit-scrollbar{display:none}
-.accountHeader{height:52px;display:flex;align-items:center;justify-content:center;position:relative}
-.backBtn,.searchBtn{position:absolute;top:0;width:43px;height:43px;border-radius:50%;background:#19191a;border:1px solid #2d2d2f;color:#f4f4f4;display:grid;place-items:center;cursor:pointer}
-.backBtn{left:0;font-size:35px;font-weight:200}.searchBtn{right:0;color:#63aaf8;font-size:28px}.accountTitle{font-size:20px;font-weight:600}
-.searchBox{height:45px;border-radius:25px;background:#19191a;border:1px solid #353537;display:flex;align-items:center;padding:0 14px;margin:10px 0 0;color:#aaa}
-.searchIcon{font-size:27px;color:#eee;margin-right:12px}.searchBox input{border:0;outline:0;background:transparent;color:#fff;width:100%;font-size:19px}.searchBox input::placeholder{color:#a7a7ab}
-.hero{text-align:center;padding-top:48px}.heroImage{width:80px;height:80px;border-radius:50%;object-fit:cover}.accountNumber{color:#63aaf8;font-size:16px;margin-top:18px}.heroBalance{font-size:38px;line-height:44px;margin-top:7px;letter-spacing:-1px}.heroAvailable{font-size:17px;margin-top:4px}
-.actions{display:flex;justify-content:space-between;padding:34px 38px 22px}.action{width:58px;text-align:center}.actionCircle{width:58px;height:58px;border-radius:50%;background:#151516;border:1px solid #303033;display:grid;place-items:center;font-size:27px;color:#eee}.actionLabel{font-size:13px;margin-top:9px}
-.date{font-size:15px;font-weight:600;margin:18px 17px 12px}.txCard{background:var(--card);border-radius:27px;padding:0 16px;margin:0 0 20px}.txRow{min-height:54px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #37373a;gap:10px}.txRow:last-child{border-bottom:0}
-.txName{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.txAmt{font-size:16px;white-space:nowrap}.positive{color:var(--green);background:rgba(0,125,80,.16);padding:2px 5px;border-radius:6px}.detailSpacer{height:30px}
-.generic{padding-top:80px}.generic h2{font-size:28px;margin:0 0 18px}.panel{background:var(--card);border-radius:23px;padding:18px;margin-bottom:12px}.row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #303033}.row:last-child{border-bottom:0}.txSub{font-size:12px;color:var(--muted);margin-top:3px}.button{width:100%;height:46px;border:0;border-radius:14px;background:var(--blue);color:#06111c;font-size:15px;font-weight:700;margin-top:10px}.field{width:100%;height:48px;background:#0d0d0e;border:1px solid #444;color:#fff;border-radius:13px;padding:0 14px;font-size:17px}
-.profileOverlay,.modalOverlay{display:none;position:absolute;inset:0;background:#000b;z-index:50}
-.profileSheet,.modalSheet{position:absolute;left:0;right:0;bottom:0;background:#1c1c1d;border-radius:26px 26px 0 0;padding:22px 18px 30px;max-height:88%;overflow-y:auto}
-.profileSheet h2,.modalSheet h2{font-size:22px;margin:0 0 5px}.profileHint{font-size:12px;color:#999;margin-bottom:16px}
-.balanceEdit{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #343437}.balanceEdit:last-of-type{border-bottom:0}.balanceEditName{width:105px;font-size:15px}.balanceInput{flex:1;height:42px;background:#0d0d0e;border:1px solid #444;border-radius:11px;color:#fff;padding:0 10px;font-size:16px}.saveBtn{height:42px;border:0;border-radius:11px;background:var(--blue);font-weight:700;padding:0 12px}.closeBtn{width:100%;height:40px;border:0;background:transparent;color:#aaa;margin-top:7px}
-.formLabel{display:block;color:#aaa;font-size:13px;margin:13px 0 6px}.formField{width:100%;height:48px;background:#0d0d0e;border:1px solid #444;color:#fff;border-radius:13px;padding:0 13px;font-size:16px}.formActions{display:flex;gap:9px;margin-top:14px}.formActions button{flex:1;height:46px;border:0;border-radius:13px;font-weight:700}.primary{background:var(--blue);color:#06111c}.secondary{background:#333;color:#fff}.manageRow{display:flex;gap:8px;align-items:center}.miniBtn{border:0;border-radius:8px;background:#333;color:#ddd;padding:5px 8px;font-size:12px}
-.addFab{position:sticky;bottom:0;width:100%;height:46px;border:0;border-radius:14px;background:var(--blue);color:#06111c;font-weight:700;margin:8px 0 16px}
+button{cursor:pointer}
+#app{position:relative;width:min(100vw,402px);height:100dvh;min-height:650px;max-height:874px;margin:0 auto;background:#000;overflow:hidden}
+.header{height:70px;position:absolute;left:0;right:0;top:0;z-index:10;background:#000}
+.headerTitle{position:absolute;top:9px;left:0;width:100%;text-align:center;font-size:27px;font-weight:650;letter-spacing:-.5px}
+.circle{position:absolute;top:0;width:43px;height:43px;border-radius:50%;background:#19191a;border:1px solid #303033;color:#fff;display:grid;place-items:center}
+.profile{left:17px;font-size:23px}.bell{right:76px;font-size:22px}.lock{right:17px;font-size:22px}
+#accountsScreen{position:absolute;left:16px;right:16px;top:82px;bottom:105px;overflow:auto}
+.account{height:96px;border-radius:29px;background:#1c1c1e;margin-bottom:9px;padding:10px;display:flex;align-items:center;gap:15px}
+.art{width:65px;height:65px;border-radius:50%;flex:0 0 65px;background:linear-gradient(145deg,#527e9d,#d4c9a6);display:grid;place-items:center;font-size:25px}
+.info{min-width:0}.name{font-size:17px;margin-bottom:3px}.amount{font-size:23px;letter-spacing:-.5px}.available{font-size:12px;color:#aaa;margin-top:1px}.chevron{margin-left:auto;font-size:29px;color:#777}
+.bottomNav{position:absolute;left:22px;right:22px;bottom:max(18px,env(safe-area-inset-bottom));height:60px;border-radius:32px;background:#1c1c1e;border:1px solid #39393b;padding:3px;display:flex;z-index:25}
+.tab{flex:1;border:0;background:transparent;color:#fff;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0}
+.tab.selected{background:#3a3a3c;color:#63aaf8}.ico{font-size:21px;line-height:23px}.label{font-size:10px;line-height:13px}
+.screen{display:none;position:absolute;inset:0 0 0;background:var(--paper);color:var(--ink);z-index:15;overflow:hidden}
+.screen.show{display:block}
+.accountHeader{height:64px;position:absolute;left:0;right:0;top:0;z-index:4;background:rgba(248,248,250,.96);display:flex;align-items:center;justify-content:center;border-bottom:1px solid #e3e3e5}
+.accountTitle{font-size:17px;font-weight:650}
+.backBtn,.searchBtn{position:absolute;top:10px;width:38px;height:38px;border:1px solid #dedee1;border-radius:50%;background:#fff;color:#202024;display:grid;place-items:center}
+.backBtn{left:12px;font-size:30px;line-height:1;font-weight:300}.searchBtn{right:12px;color:var(--blue);font-size:25px}
+.txScroll{position:absolute;top:64px;bottom:0;left:0;right:0;overflow-y:auto;padding:0 11px calc(105px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.txScroll::-webkit-scrollbar{display:none}
+.searchBox{display:none;height:42px;border-radius:23px;background:#fff;border:1px solid #e2e2e5;align-items:center;padding:0 12px;margin:12px 4px 0}
+.searchIcon{font-size:23px;color:#777;margin-right:9px}.searchBox input{width:100%;border:0;outline:0;background:transparent;font-size:16px;color:#111}
+.hero{text-align:center;padding-top:57px}
+.heroImage{width:82px;height:82px;border-radius:50%;background:linear-gradient(145deg,#527e9d,#d4c9a6);display:inline-grid;place-items:center;font-size:31px}
+.accountNumber{font-size:12px;color:#3b7fb2;margin-top:17px}.heroBalance{font-size:30px;line-height:36px;margin-top:4px;letter-spacing:-.6px}.heroAvailable{font-size:12px;margin-top:1px}
+.actions{display:flex;justify-content:space-around;padding:26px 17px 18px}
+.action{width:58px;text-align:center}.actionCircle{width:49px;height:49px;border-radius:50%;border:1px solid #d8d8dc;background:#fff;display:grid;place-items:center;font-size:22px;margin:0 auto;color:#222}
+.actionLabel{font-size:11px;margin-top:6px}
+.date{font-size:11px;font-weight:600;color:#555;margin:17px 12px 10px}
+.txCard{background:#fff;border-radius:22px;padding:0 14px;margin:0 0 17px;box-shadow:0 1px 1px rgba(0,0,0,.015)}
+.txRow{min-height:45px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #e8e8ea}
+.txRow:last-child{border-bottom:0}
+.txName{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.txAmt{font-size:12px;white-space:nowrap;font-weight:550}.positive{color:var(--green);background:#dcebe6;border-radius:4px;padding:2px 4px}
+.txEdit{border:0;background:transparent;color:#888;font-size:10px;padding:5px 0 5px 5px}
+.addFab{display:block;width:calc(100% - 12px);height:40px;margin:10px 6px 8px;border:0;border-radius:22px;background:#fff;color:#1267a7;font-size:13px;font-weight:650;box-shadow:0 1px 2px #ddd}
+.empty{padding:30px 12px;text-align:center;color:#777;font-size:13px}
+.generic{padding:80px 18px 110px;background:var(--paper);color:#111;overflow:auto}
+.generic h2{font-size:26px;margin:0 0 18px}.panel{background:#fff;border-radius:22px;padding:17px;margin-bottom:12px}
+.txSub{font-size:12px;color:#777;margin:4px 0}.field{width:100%;height:46px;background:#f8f8f9;border:1px solid #ddd;border-radius:12px;color:#111;padding:0 12px;font-size:16px}
+.button{width:100%;height:45px;border:0;border-radius:13px;background:#0874d1;color:white;font-size:14px;font-weight:650;margin-top:12px}
+.profileOverlay,.modalOverlay{display:none;position:absolute;inset:0;background:#0009;z-index:50}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#111;border-radius:25px 25px 0 0;padding:21px 18px calc(25px + env(safe-area-inset-bottom));max-height:90%;overflow:auto}
+.sheet h2{font-size:21px;margin:0 0 5px}.hint{font-size:12px;color:#777;margin-bottom:14px}
+.formLabel{display:block;font-size:12px;color:#666;margin:12px 0 5px}.formField{width:100%;height:45px;border:1px solid #ddd;border-radius:11px;background:#fafafa;color:#111;padding:0 12px;font-size:16px}
+.formActions{display:flex;gap:9px;margin-top:14px}.formActions button{flex:1;height:44px;border:0;border-radius:12px;font-weight:650}
+.primary{background:#0874d1;color:#fff}.secondary{background:#eee;color:#222}
+.deleteBtn{width:100%;height:39px;border:0;background:transparent;color:#c33;margin-top:7px}
+.balanceEdit{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}.balanceEditName{width:100px;font-size:13px}.balanceInput{min-width:0;flex:1;height:40px;border:1px solid #ddd;border-radius:9px;padding:0 8px}.saveBtn{height:40px;border:0;border-radius:9px;background:#0874d1;color:#fff;padding:0 10px}.closeBtn{width:100%;height:38px;border:0;background:transparent;color:#777;margin-top:7px}
+@media(max-height:700px){.hero{padding-top:30px}.actions{padding-top:18px;padding-bottom:12px}.txRow{min-height:40px}}
 </style>
 </head>
 <body>
 <div id="app">
-<header class="header">
-<button class="circle profile" onclick="openProfile()" aria-label="Profile">◉</button><div class="headerTitle" id="headerTitle">Accounts</div><div class="circle bell">♧</div><div class="circle lock">▣</div>
+<header class="header" id="mainHeader">
+<button class="circle profile" onclick="openProfile()" aria-label="Profile">◎</button>
+<div class="headerTitle" id="headerTitle">Accounts</div>
+<div class="circle bell">♧</div><div class="circle lock">▣</div>
 </header>
 <main id="accountsScreen"></main>
 <section id="accountScreen" class="screen">
 <div class="accountHeader"><button class="backBtn" onclick="showAccounts()">‹</button><div class="accountTitle" id="accountTitle">Go</div><button class="searchBtn" onclick="toggleSearch()">⌕</button></div>
 <div class="txScroll" id="txScroll"><div id="searchArea" class="searchBox"><span class="searchIcon">⌕</span><input id="searchInput" placeholder="Search transactions" oninput="renderTransactions()"></div><div id="accountContent"></div></div>
 </section>
-<section id="paymentsScreen" class="screen generic"><h2>Payments</h2><div class="panel"><div class="row"><div>Rent</div><div>$650.00</div></div><button class="button" onclick="alert('Demo payment')">Make payment</button></div></section>
-<section id="transferScreen" class="screen generic"><h2>Transfer</h2><div class="panel"><div class="txSub">From</div><select id="from" class="field"><option>Go</option><option>Serious Saver</option></select><div class="txSub" style="margin-top:12px">To</div><select id="to" class="field"><option>Serious Saver</option><option>Go</option></select><div class="txSub" style="margin-top:12px">Amount</div><input id="transferAmount" class="field" type="number" step=".01"><button class="button" onclick="transfer()">Transfer (demo)</button></div></section>
-<section id="cardsScreen" class="screen generic"><h2>Cards</h2><div class="panel" style="height:175px;display:flex;flex-direction:column;justify-content:space-between"><div style="font-size:23px">VISA</div><div>•••• 4821</div><div class="txSub">Demo card</div></div><button class="button" onclick="alert('Demo card controls')">Card controls</button></section>
-<nav class="bottomNav"><button class="tab selected" onclick="showAccounts()"><span class="ico">$</span><span class="label">Accounts</span></button><button class="tab" onclick="showGeneric('paymentsScreen',1)"><span class="ico">$→</span><span class="label">Payments</span></button><button class="tab" onclick="showGeneric('transferScreen',2)"><span class="ico">⇄</span><span class="label">Transfer</span></button><button class="tab" onclick="showGeneric('cardsScreen',3)"><span class="ico">▭</span><span class="label">Cards</span></button><button class="tab" onclick="alert('Demo Apply screen')"><span class="ico">⊕</span><span class="label">Apply</span></button></nav>
-<div id="profileOverlay" class="profileOverlay" onclick="if(event.target===this)closeProfile()"><div class="profileSheet"><h2>Profile</h2><div class="profileHint">Prototype controls — edit the demo balances here.</div><div class="balanceEdit"><div class="balanceEditName">Go</div><input id="jumpEdit" class="balanceInput" type="number" step=".01"><button class="saveBtn" onclick="saveProfileBalance(0)">Save</button></div><div class="balanceEdit"><div class="balanceEditName">Serious Saver</div><input id="saveEdit" class="balanceInput" type="number" step=".01"><button class="saveBtn" onclick="saveProfileBalance(1)">Save</button></div><button class="closeBtn" onclick="closeProfile()">Close</button></div></div>
-<div id="txModal" class="modalOverlay" onclick="if(event.target===this)closeTxModal()"><div class="modalSheet"><h2 id="modalTitle">Add transaction</h2><label class="formLabel">Account</label><select id="txAccount" class="formField"><option value="0">Go</option><option value="1">Serious Saver</option></select><label class="formLabel">Description</label><input id="txDescription" class="formField" maxlength="70" placeholder="e.g. Grocery store"><label class="formLabel">Amount (NZD)</label><input id="txAmount" class="formField" type="number" min="0.01" step="0.01" placeholder="0.00"><label class="formLabel">Transaction type</label><select id="txType" class="formField"><option value="debit">Withdrawal / payment</option><option value="credit">Deposit / credit</option></select><label class="formLabel">Date</label><input id="txDate" class="formField" type="date"><div class="formActions"><button class="secondary" onclick="closeTxModal()">Cancel</button><button class="primary" onclick="saveTransaction()">Save transaction</button></div><button class="closeBtn" id="deleteTxBtn" style="display:none;color:#ff7777" onclick="deleteTransaction()">Delete transaction</button></div></div>
+<section id="paymentsScreen" class="screen generic"><h2>Payments</h2><div class="panel"><div>Demo payment controls</div><button class="button" onclick="alert('This is a local prototype only.')">Make payment</button></div></section>
+<section id="transferScreen" class="screen generic"><h2>Transfer</h2><div class="panel"><div class="txSub">From account</div><select id="from" class="field"><option value="0">Go</option><option value="1">Serious Saver</option></select><div class="txSub" style="margin-top:12px">To account</div><select id="to" class="field"><option value="1">Serious Saver</option><option value="0">Go</option></select><div class="txSub" style="margin-top:12px">Amount (NZD)</div><input id="transferAmount" class="field" type="number" min="0.01" step="0.01" placeholder="0.00"><button class="button" onclick="transfer()">Confirm demo transfer</button></div></section>
+<section id="cardsScreen" class="screen generic"><h2>Cards</h2><div class="panel">Demo card controls</div></section>
+<nav class="bottomNav">
+<button class="tab selected" onclick="showAccounts()"><span class="ico">$</span><span class="label">Accounts</span></button>
+<button class="tab" onclick="showGeneric('paymentsScreen',1)"><span class="ico">$→</span><span class="label">Payments</span></button>
+<button class="tab" onclick="showGeneric('transferScreen',2)"><span class="ico">⇄</span><span class="label">Transfer</span></button>
+<button class="tab" onclick="showGeneric('cardsScreen',3)"><span class="ico">▭</span><span class="label">Cards</span></button>
+<button class="tab" onclick="alert('Demo application screen')"><span class="ico">⊕</span><span class="label">Apply</span></button>
+</nav>
+<div id="profileOverlay" class="profileOverlay" onclick="if(event.target===this)closeProfile()"><div class="sheet">
+<h2>Profile</h2><div class="hint">Local prototype controls — edit the displayed demo balances.</div>
+<div class="balanceEdit"><div class="balanceEditName">Go</div><input id="jumpEdit" class="balanceInput" type="number" step=".01"><button class="saveBtn" onclick="saveProfileBalance(0)">Save</button></div>
+<div class="balanceEdit"><div class="balanceEditName">Serious Saver</div><input id="saveEdit" class="balanceInput" type="number" step=".01"><button class="saveBtn" onclick="saveProfileBalance(1)">Save</button></div>
+<button class="closeBtn" onclick="closeProfile()">Close</button>
+</div></div>
+<div id="txModal" class="modalOverlay" onclick="if(event.target===this)closeTxModal()"><div class="sheet">
+<h2 id="modalTitle">Add transaction</h2><div class="hint">Add a local demo transaction to either account.</div>
+<label class="formLabel">Account</label><select id="txAccount" class="formField"><option value="0">Go</option><option value="1">Serious Saver</option></select>
+<label class="formLabel">Description</label><input id="txDescription" class="formField" maxlength="70" placeholder="e.g. Grocery store">
+<label class="formLabel">Amount (NZD)</label><input id="txAmount" class="formField" type="number" min="0.01" step="0.01" placeholder="0.00">
+<label class="formLabel">Type</label><select id="txType" class="formField"><option value="debit">Withdrawal / payment</option><option value="credit">Deposit / credit</option></select>
+<label class="formLabel">Date</label><input id="txDate" class="formField" type="date">
+<div class="formActions"><button class="secondary" onclick="closeTxModal()">Cancel</button><button class="primary" onclick="saveTransaction()">Save transaction</button></div>
+<button class="deleteBtn" id="deleteTxBtn" style="display:none" onclick="deleteTransaction()">Delete transaction</button>
+</div></div>
 </div>
 <script>
-const accountsScreen=document.getElementById("accountsScreen"), headerTitle=document.getElementById("headerTitle"), accountScreen=document.getElementById("accountScreen"), accountTitle=document.getElementById("accountTitle"), txScroll=document.getElementById("txScroll"), searchArea=document.getElementById("searchArea"), searchInput=document.getElementById("searchInput"), accountContent=document.getElementById("accountContent"), profileOverlay=document.getElementById("profileOverlay"), jumpEdit=document.getElementById("jumpEdit"), saveEdit=document.getElementById("saveEdit"), txModal=document.getElementById("txModal"), modalTitle=document.getElementById("modalTitle"), txAccount=document.getElementById("txAccount"), txDescription=document.getElementById("txDescription"), txAmount=document.getElementById("txAmount"), txType=document.getElementById("txType"), txDate=document.getElementById("txDate"), deleteTxBtn=document.getElementById("deleteTxBtn"), transferAmount=document.getElementById("transferAmount"), from=document.getElementById("from"), to=document.getElementById("to");
-const key="accounts-ui-iphone17-v6";
+"use strict";
+const $=id=>document.getElementById(id);
+const accountsScreen=$("accountsScreen"),headerTitle=$("headerTitle"),accountScreen=$("accountScreen"),accountTitle=$("accountTitle"),txScroll=$("txScroll"),searchArea=$("searchArea"),searchInput=$("searchInput"),accountContent=$("accountContent"),profileOverlay=$("profileOverlay"),jumpEdit=$("jumpEdit"),saveEdit=$("saveEdit"),txModal=$("txModal"),modalTitle=$("modalTitle"),txAccount=$("txAccount"),txDescription=$("txDescription"),txAmount=$("txAmount"),txType=$("txType"),txDate=$("txDate"),deleteTxBtn=$("deleteTxBtn"),transferAmount=$("transferAmount"),from=$("from"),to=$("to");
+const STORE="anz-demo-v7";
 const starter=[
 {name:"Go",balance:18567.50,tx:[
 {date:"Wed 30 Dec 2026",items:[["Dowse Drive",3742.61]]},
-{date:"Tue 29 Dec 2026",items:[["Wilson P266",-7.60],["Wilson Parki",-26.60],["Playstation",-17.95],["Z Hutt Road",-19.58],["Playstation",-17.95],["Z Hutt Road",-5.00],["ATM Cash Deposit",1000.00]]},
+{date:"Tue 29 Dec 2026",items:[["Wilson P266",-7.60],["Wilson Parki",-26.60],["Z Hutt Road",-19.58],["Playstation",-17.95],["Z Hutt Road",-5.00],["ATM Cash Deposit",1000.00]]},
 {date:"Mon 21 Dec 2026",items:[["Ezi*Strength",-90.95],["Wellington A",-15.50]]},
 {date:"Thu 17 Dec 2026",items:[["Z Vic",-5.00]]},
 {date:"Tue 15 Dec 2026",items:[["Wcc Parking",-7.80]]},
 {date:"Mon 14 Dec 2026",items:[["Crispy Catch",-51.51]]},
+{date:"Wed 9 Dec 2026",items:[["Ticketmaster",-605.16]]},
 {date:"Mon 7 Dec 2026",items:[["Openai *Chat",-14.00],["Spotify P4A2",-10.49],["Maxwell Kingston",-95.00],["Milan Patel",-25.00]]},
 {date:"Fri 4 Dec 2026",items:[["Shavershopqu",-16.99],["St Pierre's",-14.10]]},
 {date:"Thu 3 Dec 2026",items:[["ATM Cash Deposit",1000.00],["Mr Cadence G Leong",20.00]]},
+{date:"Tue 1 Dec 2026",items:[["Mcdonalds Po",-15.00],["Kfc Lower Hu",-14.99],["Unilodge Auckland Li",320.92]]},
+{date:"Mon 30 Nov 2026",items:[["Studococom",-59.29],["Uber *Trip H",-57.55],["Big Barrel L",-31.99],["Eatclub Nz",-28.67],["Bp Connect U",-10.00],["Z Hutt Road",-10.00],["Preston Leaf",-56.00]]},
 {date:"Tue 24 Nov 2026",items:[["Milan Patel",-20.00]]},
 {date:"Mon 23 Nov 2026",items:[["Romans Kitch",-12.90],["Paymypay",-7.80],["Paymypay",-4.80],["Paymypay",-1.55]]},
-{date:"Mon 16 Nov 2026",items:[["Serious Saver",-20.00],["Air New Zealand",-43.00],["Ezypay New Zealand P",-19.95],["Bp 2Go Railw",-10.00],["Npd Porirua",-10.00],["Pak N Save",-7.99],["Paymypay",-3.30],["Wcc Parking",-1.80]]},
-{date:"Fri 13 Nov 2026",items:[["Uber *Trip H",-23.75],["Tj Kastu-Air",-16.90],["Uber *Trip H",-7.53],["Ucsa",27.00]]},
+{date:"Mon 16 Nov 2026",items:[["Serious Saver",-20.00],["Air New Zealand",-43.00],["Ezypay New Zealand P",-19.95],["Bp 2Go Railw",-10.00],["Npd Porirua",-10.00],["Pak N Save",-7.99],["Paymypay",-3.30],["Wcc Parking",-1.80],["R J H Poki",30.00]]},
+{date:"Wed 18 Nov 2026",items:[["Kfc Kilbirni",-15.79]]},
+{date:"Tue 17 Nov 2026",items:[["Ucsa",-27.00],["Uber *Trip H",-23.75],["Tj Kastu-Air",-16.90],["Uber *Trip H",-7.53],["Ucsa",27.00]]},
+{date:"Fri 13 Nov 2026",items:[["Chemist Warehouse",-199.98],["Hutt City Co",-5.25],["Leota P J",30.00],["Mrs D J Hutchins And",30.00],["Barr, E",30.00],["Ihimaera W M",30.00]]},
 {date:"Thu 12 Nov 2026",items:[["Crystal Laun",-10.25]]},
 {date:"Tue 10 Nov 2026",items:[["Studylink (Msd)",333.48]]},
 {date:"Mon 9 Nov 2026",items:[["Ezypay New Zealand P",-19.95]]},
 {date:"Fri 6 Nov 2026",items:[["Openai",-14.00],["Spotify P48D",-10.49],["Uber *Trip H",-7.37]]},
-{date:"Mon 12 Oct 2026",items:[["Unilodge Tupuanuku",-662.00],["Unilodge Tupuanuku",-422.00],["Ezypay New Zealand P",-19.95],["Kmart - Ricc",-12.00],["Uber *Trip H",-4.48],["Uber *Trip H",-3.70]]}
+{date:"Tue 3 Nov 2026",items:[["Uber *Trip H",-3.46],["Uber *Trip H",-3.04],["Studylink (Msd)",333.48]]},
+{date:"Mon 2 Nov 2026",items:[["Ezypay New Zealand P",-19.95]]},
+{date:"Mon 12 Oct 2026",items:[["Unilodge Tupuanuku",-662.00],["Unilodge Tupuanuku",-422.00],["Ezypay New Zealand P",-19.95],["Kmart - Ricc",-12.00],["Uber *Trip H",-4.48],["Uber *Trip H",-3.70]]},
+{date:"Tue 6 Oct 2026",items:[["Studylink (Msd)",333.48]]},
+{date:"Mon 5 Oct 2026",items:[["Ezypay New Zealand P",-19.95]]}
 ]},
 {name:"Serious Saver",balance:34099.17,tx:[
 {date:"Mon 16 Nov 2026",items:[["Patel,Vrajesh",20.00]]},
@@ -104,55 +158,57 @@ const starter=[
 {date:"Thu 30 Apr 2026",items:[["Credit Interest Paid",65.02],["Withholding Tax",-6.83]]},
 {date:"Tue 14 Apr 2026",items:[["Patel,Vrajesh",20.00]]}
 ]}];
-const previous=JSON.parse(localStorage.getItem("accounts-ui-iphone17-v5")||"null");
-let accounts=JSON.parse(localStorage.getItem(key)||"null")||starter;
-if(!localStorage.getItem(key)&&previous){accounts[0].balance=Number(previous[0]?.balance??accounts[0].balance);accounts[1].balance=Number(previous[1]?.balance??accounts[1].balance);}
-accounts[0].name="Go";
-accounts[1].name="Serious Saver";
-let currentAccount=0,searchVisible=true,editing=null;
+const makeId=()=> "tx-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
+function normaliseData(data){return data.map(a=>({...a,tx:(a.tx||[]).map(g=>({...g,items:(g.items||[]).map(x=>Array.isArray(x)?{id:makeId(),name:String(x[0]),amount:Number(x[1])}:{...x,id:x.id||makeId(),name:String(x.name),amount:Number(x.amount)})}))}))}
+function mergeOldEntries(base,old){if(!old||!Array.isArray(old))return base;for(let i=0;i<2;i++){const oldAcc=old[i];if(!oldAcc)continue;base[i].balance=Number(oldAcc.balance??base[i].balance);for(const g of oldAcc.tx||[]){for(const raw of g.items||[]){const x=Array.isArray(raw)?{name:raw[0],amount:Number(raw[1])}:raw;const exists=base[i].tx.some(bg=>bg.date===g.date&&bg.items.some(bi=>bi.name===x.name&&Number(bi.amount)===Number(x.amount)));if(!exists){let dest=base[i].tx.find(bg=>bg.date===g.date);if(!dest){dest={date:g.date,items:[]};base[i].tx.push(dest)}dest.items.push({...x,id:x.id||makeId()})}}}}return base}
+let stored=null;try{stored=JSON.parse(localStorage.getItem(STORE)||"null")}catch(e){}
+let accounts=stored?normaliseData(stored):normaliseData(mergeOldEntries(starter,(()=>{try{return JSON.parse(localStorage.getItem("accounts-ui-iphone17-v6")||"null")}catch(e){return null}})()));
+accounts[0].name="Go";accounts[1].name="Serious Saver";
+let currentAccount=0,searchVisible=false,editing=null;
 function money(n){return new Intl.NumberFormat("en-NZ",{style:"currency",currency:"NZD"}).format(Number(n))}
-function save(){localStorage.setItem(key,JSON.stringify(accounts))}
-function normalize(){accounts.forEach(a=>{a.tx=(a.tx||[]).map(g=>({date:g.date,items:(g.items||[]).map(x=>({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name:x.name??x[0],amount:Number(x.amount??x[1])}))}));});}
-normalize();save();
-function renderAccounts(){accountsScreen.innerHTML=accounts.map((a,i)=>`<section class="account" onclick="openAccount(${i})"><div class="art" style="background:linear-gradient(145deg,#527e9d,#d4c9a6);display:grid;place-items:center;font-size:25px">◉</div><div class="info"><div class="name">${a.name}</div><div class="amount">${money(a.balance)}</div><div class="available">${money(a.balance)} Available</div></div><div class="chevron">›</div></section>`).join("")}
-function openAccount(i){currentAccount=i;headerTitle.textContent="";document.querySelector(".header").classList.add("detailHidden");accountsScreen.style.display="none";document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show"));accountScreen.classList.add("show");accountTitle.textContent=accounts[i].name;txScroll.scrollTop=0;searchVisible=true;searchArea.style.display="flex";searchInput.value="";renderTransactions();document.querySelectorAll(".tab").forEach(t=>t.classList.remove("selected"))}
-function showAccounts(){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show"));document.querySelector(".header").classList.remove("detailHidden");accountsScreen.style.display="block";headerTitle.textContent="Accounts";document.querySelectorAll(".tab").forEach((x,j)=>x.classList.toggle("selected",j===0));renderAccounts()}
-function showGeneric(id,idx){accountsScreen.style.display="none";document.querySelector(".header").classList.add("detailHidden");document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show"));document.getElementById(id).classList.add("show");document.querySelectorAll(".tab").forEach((x,j)=>x.classList.toggle("selected",j===idx));headerTitle.textContent=""}
-function toggleSearch(){searchVisible=!searchVisible;searchArea.style.display=searchVisible?"flex":"none";if(searchVisible)searchInput.focus()}
+function save(){localStorage.setItem(STORE,JSON.stringify(accounts))}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderTransactions(){const a=accounts[currentAccount],q=(searchInput.value||"").toLowerCase();let html=`<div class="hero"><div class="heroImage" style="display:inline-grid;place-items:center;background:linear-gradient(145deg,#527e9d,#d4c9a6);font-size:35px">◉</div><div class="accountNumber">01-0530-0532784-00　♧</div><div class="heroBalance">${money(a.balance)}</div><div class="heroAvailable">${money(a.balance)} Available</div></div><div class="actions"><div class="action"><div class="actionCircle">$→</div><div class="actionLabel">Pay</div></div><div class="action"><div class="actionCircle">⇄</div><div class="actionLabel">Transfer</div></div><div class="action"><div class="actionCircle">▣</div><div class="actionLabel">Details</div></div><div class="action"><div class="actionCircle">•••</div><div class="actionLabel">More</div></div></div><button class="addFab" onclick="openTxModal()">＋ Add transaction</button>`;
-for(const group of a.tx){const items=group.items.filter(x=>!q||x.name.toLowerCase().includes(q));if(!items.length)continue;html+=`<div class="date">${escapeHtml(group.date)}</div><div class="txCard">`;for(const item of items){const n=Number(item.amount),pos=n>=0;html+=`<div class="txRow"><div class="txName">${escapeHtml(item.name)}</div><div class="manageRow"><div class="txAmt ${pos?"positive":""}">${n>=0?"+":""}${money(n)}</div><button class="miniBtn" onclick="editTransaction(${currentAccount},'${item.id}')">Edit</button></div></div>`}html+=`</div>`}html+=`<div class="detailSpacer"></div>`;accountContent.innerHTML=html}
+function sortTx(){accounts.forEach(a=>a.tx.sort((x,y)=>new Date(y.date)-new Date(x.date)))}
+function groupFor(a,date){let g=a.tx.find(x=>x.date===date);if(!g){g={date,items:[]};a.tx.push(g)}return g}
+function renderAccounts(){accountsScreen.innerHTML=accounts.map((a,i)=>`<section class="account" onclick="openAccount(${i})"><div class="art">◉</div><div class="info"><div class="name">${escapeHtml(a.name)}</div><div class="amount">${money(a.balance)}</div><div class="available">${money(a.balance)} Available</div></div><div class="chevron">›</div></section>`).join("")}
+function openAccount(i){currentAccount=i;accountsScreen.style.display="none";accountScreen.classList.add("show");accountTitle.textContent=accounts[i].name;txScroll.scrollTop=0;searchVisible=false;searchArea.style.display="none";searchInput.value="";renderTransactions();setTabs(-1);from.value=String(i);to.value=String(i===0?1:0)}
+function showAccounts(){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show"));accountsScreen.style.display="block";$("mainHeader").style.display="block";renderAccounts();setTabs(0)}
+function setTabs(index){document.querySelectorAll(".tab").forEach((x,j)=>x.classList.toggle("selected",j===index))}
+function showGeneric(id,idx){accountsScreen.style.display="none";$("mainHeader").style.display="none";document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show"));$(id).classList.add("show");setTabs(idx)}
+function toggleSearch(){searchVisible=!searchVisible;searchArea.style.display=searchVisible?"flex":"none";if(searchVisible)searchInput.focus();else{searchInput.value="";renderTransactions()}}
+function renderTransactions(){const a=accounts[currentAccount],q=(searchInput.value||"").trim().toLowerCase();let html=`<div class="hero"><div class="heroImage">◉</div><div class="accountNumber">01-0530-0532784-00　♧</div><div class="heroBalance">${money(a.balance)}</div><div class="heroAvailable">${money(a.balance)} Available</div></div>
+<div class="actions"><div class="action"><div class="actionCircle">$</div><div class="actionLabel">Pay</div></div><div class="action" onclick="openTransferFrom(${currentAccount})"><div class="actionCircle">⇄</div><div class="actionLabel">Transfer</div></div><div class="action"><div class="actionCircle">▤</div><div class="actionLabel">Details</div></div><div class="action"><div class="actionCircle">•••</div><div class="actionLabel">More</div></div></div>
+<button class="addFab" onclick="openTxModal()">＋ Add transaction</button>`;
+let count=0;for(const group of a.tx){const items=group.items.filter(x=>!q||x.name.toLowerCase().includes(q));if(!items.length)continue;count+=items.length;html+=`<div class="date">${escapeHtml(group.date)}</div><div class="txCard">`;for(const item of items){const n=Number(item.amount),positive=n>=0;html+=`<div class="txRow"><div class="txName">${escapeHtml(item.name)}</div><div class="txAmt ${positive?"positive":""}">${positive?"+":""}${money(n)}</div><button class="txEdit" aria-label="Edit transaction" onclick="editTransaction(${currentAccount},'${item.id}')">Edit</button></div>`}html+=`</div>`}if(!count)html+=`<div class="empty">No transactions found.</div>`;accountContent.innerHTML=html}
+function openTransferFrom(i){from.value=String(i);to.value=String(i===0?1:0);showGeneric("transferScreen",2)}
 function openProfile(){jumpEdit.value=accounts[0].balance.toFixed(2);saveEdit.value=accounts[1].balance.toFixed(2);profileOverlay.style.display="block"}
 function closeProfile(){profileOverlay.style.display="none"}
-function saveProfileBalance(i){const input=i===0?jumpEdit:saveEdit,v=Number(input.value);if(Number.isFinite(v)){accounts[i].balance=v;save();renderAccounts();if(accountScreen.classList.contains("show")&&currentAccount===i)renderTransactions()}}
-function openTxModal(){editing=null;modalTitle.textContent="Add transaction";txAccount.value=String(currentAccount);txDescription.value="";txAmount.value="";txType.value="debit";txDate.value=new Date().toISOString().slice(0,10);deleteTxBtn.style.display="none";txModal.style.display="block"}
-function editTransaction(ai,id){const group=accounts[ai].tx.find(g=>g.items.some(x=>x.id===id));const item=group.items.find(x=>x.id===id);editing={ai,id,oldAmount:item.amount};txAccount.value=String(ai);txDescription.value=item.name;txAmount.value=Math.abs(item.amount).toFixed(2);txType.value=item.amount>=0?"credit":"debit";txDate.value=toISO(group.date);modalTitle.textContent="Edit transaction";deleteTxBtn.style.display="block";txModal.style.display="block"}
-function toISO(s){const d=new Date(s);if(!isNaN(d))return d.toISOString().slice(0,10);return new Date().toISOString().slice(0,10)}
+function saveProfileBalance(i){const input=i===0?jumpEdit:saveEdit,v=Number(input.value);if(Number.isFinite(v)&&v>=0){accounts[i].balance=v;save();renderAccounts();if(accountScreen.classList.contains("show")&&currentAccount===i)renderTransactions()}closeProfile()}
+function openTxModal(){editing=null;modalTitle.textContent="Add transaction";txAccount.value=String(currentAccount);txDescription.value="";txAmount.value="";txType.value="debit";txDate.value=localDateString();deleteTxBtn.style.display="none";txModal.style.display="block"}
+function dateToISO(label){const m=String(label).match(/(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})/);if(!m)return localDateString();const months={Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"};return m[3]+"-"+months[m[2]]+"-"+String(m[1]).padStart(2,"0")}
+function localDateString(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function prettyDate(s){const d=new Date(s+"T12:00:00");return d.toLocaleDateString("en-NZ",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
-function closeTxModal(){txModal.style.display="none"}
-function saveTransaction(){
- const ai=Number(txAccount.value),name=txDescription.value.trim(),amt=Number(txAmount.value),date=txDate.value;
- if(!name||!Number.isFinite(amt)||amt<=0||!date){alert("Enter a description, a valid amount and a date.");return}
- const signed=txType.value==="credit"?amt:-amt;
- if(editing){
-  const oldAcc=accounts[editing.ai];
-  oldAcc.balance-=editing.oldAmount;
-  const oldGroup=oldAcc.tx.find(g=>g.items.some(x=>x.id===editing.id));
-  if(oldGroup){oldGroup.items=oldGroup.items.filter(x=>x.id!==editing.id);if(!oldGroup.items.length)oldAcc.tx=oldAcc.tx.filter(g=>g!==oldGroup)}
+function editTransaction(ai,id){const g=accounts[ai].tx.find(g=>g.items.some(x=>x.id===id));if(!g)return;const item=g.items.find(x=>x.id===id);if(item.transferId){alert("This is a linked account transfer. To reverse it, create a transfer in the opposite direction.");return}editing={ai,id,oldAmount:item.amount};txAccount.value=String(ai);txDescription.value=item.name;txAmount.value=Math.abs(item.amount).toFixed(2);txType.value=item.amount>=0?"credit":"debit";txDate.value=dateToISO(g.date);modalTitle.textContent="Edit transaction";deleteTxBtn.style.display="block";txModal.style.display="block"}
+function closeTxModal(){txModal.style.display="none";editing=null}
+function saveTransaction(){const ai=Number(txAccount.value),name=txDescription.value.trim(),amount=Number(txAmount.value),date=txDate.value;if(!name||!Number.isFinite(amount)||amount<=0||!date){alert("Enter a description, a valid amount and a date.");return}const signed=txType.value==="credit"?amount:-amount;if(editing){const old=accounts[editing.ai];old.balance-=editing.oldAmount;const g=old.tx.find(g=>g.items.some(x=>x.id===editing.id));if(g){g.items=g.items.filter(x=>x.id!==editing.id);if(!g.items.length)old.tx=old.tx.filter(x=>x!==g)}}const target=accounts[ai];target.balance+=signed;groupFor(target,prettyDate(date)).items.push({id:editing?editing.id:makeId(),name,amount:signed});sortTx();save();closeTxModal();renderAccounts();if(accountScreen.classList.contains("show")){currentAccount=ai;accountTitle.textContent=accounts[ai].name;renderTransactions()}}
+function deleteTransaction(){if(!editing)return;const a=accounts[editing.ai];a.balance-=editing.oldAmount;const g=a.tx.find(g=>g.items.some(x=>x.id===editing.id));if(g){g.items=g.items.filter(x=>x.id!==editing.id);if(!g.items.length)a.tx=a.tx.filter(x=>x!==g)}save();closeTxModal();renderAccounts();if(accountScreen.classList.contains("show"))renderTransactions()}
+function transfer(){const amount=Number(transferAmount.value),fi=Number(from.value),ti=Number(to.value);if(!Number.isFinite(amount)||amount<=0){alert("Enter a valid transfer amount.");return}if(fi===ti){alert("Choose two different accounts.");return}const source=accounts[fi],dest=accounts[ti];if(source.balance<amount){alert("Insufficient available demo balance.");return}const date=prettyDate(localDateString()),transferId=makeId();source.balance-=amount;dest.balance+=amount;groupFor(source,date).items.push({id:makeId(),transferId,name:"Transfer to "+dest.name,amount:-amount});groupFor(dest,date).items.push({id:makeId(),transferId,name:"Transfer from "+source.name,amount:amount});sortTx();save();renderAccounts();transferAmount.value="";alert("Demo transfer recorded in both account histories.");showAccounts()}
+function seedKnownPairedTransfers(){
+ /* The recordings show a $20 saver credit paired with a matching debit
+    in Go. Apply that same visible recurring transfer pattern to earlier
+    $20 Patel,Vrajesh credits shown in the Serious Saver recording. */
+ for(const sg of accounts[1].tx){
+  for(const si of sg.items){
+   if(si.name!=="Patel,Vrajesh"||Number(si.amount)!==20)continue;
+   const gg=accounts[0].tx.find(g=>g.date===sg.date)||groupFor(accounts[0],sg.date);
+   let gi=gg.items.find(x=>x.name==="Serious Saver"&&Number(x.amount)===-20);
+   if(!gi){gi={id:makeId(),name:"Serious Saver",amount:-20};gg.items.push(gi)}
+   const tid="paired-saver-"+sg.date;
+   gi.transferId=tid;si.transferId=tid;
+  }
  }
- const target=accounts[ai];
- target.balance+=signed;
- let group=target.tx.find(g=>g.date===prettyDate(date));
- if(!group){group={date:prettyDate(date),items:[]};target.tx.push(group)}
- group.items.push({id:editing?editing.id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),name,amount:signed});
- accounts.forEach(a=>a.tx.sort((x,y)=>new Date(y.date)-new Date(x.date)));
- save();closeTxModal();renderAccounts();
- if(accountScreen.classList.contains("show")){currentAccount=ai;accountTitle.textContent=accounts[ai].name;renderTransactions()}
- editing=null;
 }
-function deleteTransaction(){if(!editing)return;const a=accounts[editing.ai];a.balance-=editing.oldAmount;const g=a.tx.find(g=>g.items.some(x=>x.id===editing.id));g.items=g.items.filter(x=>x.id!==editing.id);if(!g.items.length)a.tx=a.tx.filter(x=>x!==g);save();closeTxModal();renderAccounts();if(accountScreen.classList.contains("show")){currentAccount=editing.ai;renderTransactions()}editing=null}
-function transfer(){const amount=Number(transferAmount.value),f=from.value,t=to.value;if(amount>0&&f!==t){const a=accounts.find(x=>x.name===f),b=accounts.find(x=>x.name===t);if(a.balance>=amount){a.balance-=amount;b.balance+=amount;const today=prettyDate(new Date().toISOString().slice(0,10));a.tx.unshift({date:today,items:[{id:String(Date.now()),name:"Transfer to "+t,amount:-amount}]});b.tx.unshift({date:today,items:[{id:String(Date.now()+1),name:"Transfer from "+f,amount:amount}]});save();renderAccounts();alert("Demo transfer completed");showAccounts()}else alert("Insufficient demo balance")}}
-renderAccounts();
+seedKnownPairedTransfers();sortTx();save();renderAccounts();
 </script>
 </body>
 </html>
