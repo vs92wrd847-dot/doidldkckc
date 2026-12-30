@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#000">
-<title>Accounts Prototype</title>
+<title>Accounts Prototype v10</title>
 <style>
 :root{--black:#050505;--ink:#111;--muted:#777;--paper:#f0f0f2;--card:#fff;--blue:#0874d1;--green:#176b59}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -45,7 +45,7 @@ button{cursor:pointer}
 .txRow:last-child{border-bottom:0}
 .txName{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .txAmt{font-size:12px;white-space:nowrap;font-weight:550}.positive{color:var(--green);background:#dcebe6;border-radius:4px;padding:2px 4px}
-.txEdit{border:0;background:transparent;color:#888;font-size:10px;padding:5px 0 5px 5px}.adminToggle{width:100%;height:44px;border:1px solid #ddd;border-radius:12px;background:#f7f7f8;color:#222;font-weight:650;margin:12px 0}.adminState{font-size:12px;color:#777;margin:0 0 8px}
+.txEdit{border:0;background:transparent;color:#888;font-size:10px;padding:5px 0 5px 5px}.adminPanel{margin-top:18px;padding:14px;border:1px solid #d9e0e7;border-radius:15px;background:#f5f8fb}.adminHeading{font-size:15px;font-weight:700;color:#111;margin-bottom:5px}.adminDescription{font-size:12px;line-height:1.4;color:#666;margin-bottom:12px}.adminToggle{width:100%;height:44px;border:1px solid #ddd;border-radius:12px;background:#f7f7f8;color:#222;font-weight:650;margin:12px 0}.adminState{font-size:12px;color:#777;margin:0 0 8px}
 .addFab{display:block;width:calc(100% - 12px);height:40px;margin:10px 6px 8px;border:0;border-radius:22px;background:#fff;color:#1267a7;font-size:13px;font-weight:650;box-shadow:0 1px 2px #ddd}
 .empty{padding:30px 12px;text-align:center;color:#777;font-size:13px}
 .generic{padding:80px 18px 110px;background:var(--paper);color:#111;overflow:auto}
@@ -89,7 +89,12 @@ button{cursor:pointer}
 <h2>Profile</h2><div class="hint">Local prototype controls — edit the displayed demo balances.</div>
 <div class="balanceEdit"><div class="balanceEditName">Go</div><input id="jumpEdit" class="balanceInput" type="number" step=".01"><button class="saveBtn" onclick="saveProfileBalance(0)">Save</button></div>
 <div class="balanceEdit"><div class="balanceEditName">Serious Saver</div><input id="saveEdit" class="balanceInput" type="number" step=".01"><button class="saveBtn" onclick="saveProfileBalance(1)">Save</button></div>
-<div class="hint" style="margin-top:16px">Transaction controls</div><div class="adminState" id="adminState">Currently disabled</div><button class="adminToggle" id="adminToggle" onclick="toggleAdminMode()">Enable add / edit transactions</button><button class="closeBtn" onclick="closeProfile()">Close</button>
+<div class="adminPanel">
+<div class="adminHeading">Transaction editing</div>
+<div class="adminDescription">Keep transaction entry and editing hidden unless you deliberately enable them here.</div>
+<div class="adminState" id="adminState">Currently disabled — Add and Edit are hidden</div>
+<button class="adminToggle" id="adminToggle" onclick="toggleAdminMode()">Enable Add / Edit transactions</button>
+</div><button class="closeBtn" onclick="closeProfile()">Close</button>
 </div></div>
 <div id="txModal" class="modalOverlay" onclick="if(event.target===this)closeTxModal()"><div class="sheet">
 <h2 id="modalTitle">Add transaction</h2><div class="hint">Add a local demo transaction to either account.</div>
@@ -166,6 +171,10 @@ function mergeOldEntries(base,old){if(!old||!Array.isArray(old))return base;for(
 let stored=null;try{stored=JSON.parse(localStorage.getItem(STORE)||"null")}catch(e){}
 let accounts=stored?normaliseData(stored):normaliseData(mergeOldEntries(starter,(()=>{try{return JSON.parse(localStorage.getItem("accounts-ui-iphone17-v6")||"null")}catch(e){return null}})()));
 accounts[0].name="Go";accounts[1].name="Serious Saver";
+if(localStorage.getItem("anz-admin-ui-version")!=="v10"){
+ localStorage.setItem("anz-admin-mode","off");
+ localStorage.setItem("anz-admin-ui-version","v10");
+}
 let currentAccount=0,searchVisible=false,editing=null,adminMode=localStorage.getItem("anz-admin-mode")==="on";
 function money(n){return new Intl.NumberFormat("en-NZ",{style:"currency",currency:"NZD"}).format(Number(n))}
 function save(){localStorage.setItem(STORE,JSON.stringify(accounts))}
@@ -184,7 +193,7 @@ ${adminMode?`<button class="addFab" onclick="openTxModal()">＋ Add transaction<
 let count=0;for(const group of a.tx){const items=group.items.filter(x=>!q||x.name.toLowerCase().includes(q));if(!items.length)continue;count+=items.length;html+=`<div class="date">${escapeHtml(group.date)}</div><div class="txCard">`;for(const item of items){const n=Number(item.amount),positive=n>=0;html+=`<div class="txRow"><div class="txName">${escapeHtml(item.name)}</div><div class="txAmt ${positive?"positive":""}">${positive?"+":""}${money(n)}</div>${adminMode?`<button class="txEdit" aria-label="Edit transaction" onclick="editTransaction(${currentAccount},'${item.id}')">Edit</button>`:""}</div>`}html+=`</div>`}if(!count)html+=`<div class="empty">No transactions found.</div>`;accountContent.innerHTML=html}
 function openTransferFrom(i){from.value=String(i);to.value=String(i===0?1:0);showGeneric("transferScreen",2)}
 function openProfile(){jumpEdit.value=accounts[0].balance.toFixed(2);saveEdit.value=accounts[1].balance.toFixed(2);updateAdminUI();profileOverlay.style.display="block"}
-function updateAdminUI(){$("adminState").textContent=adminMode?"Currently enabled — transaction controls are visible":"Currently disabled — transaction controls are hidden";$("adminToggle").textContent=adminMode?"Disable add / edit transactions":"Enable add / edit transactions"}
+function updateAdminUI(){$("adminState").textContent=adminMode?"Currently enabled — transaction controls are visible":"Currently disabled — Add and Edit are hidden";$("adminToggle").textContent=adminMode?"Disable Add / Edit transactions":"Enable Add / Edit transactions"}
 function toggleAdminMode(){adminMode=!adminMode;localStorage.setItem("anz-admin-mode",adminMode?"on":"off");updateAdminUI();renderTransactions()}
 function closeProfile(){profileOverlay.style.display="none"}
 function saveProfileBalance(i){const input=i===0?jumpEdit:saveEdit,v=Number(input.value);if(Number.isFinite(v)&&v>=0){accounts[i].balance=v;save();renderAccounts();if(accountScreen.classList.contains("show")&&currentAccount===i)renderTransactions()}closeProfile()}
