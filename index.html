@@ -130,7 +130,26 @@ function editTransaction(ai,id){const group=accounts[ai].tx.find(g=>g.items.some
 function toISO(s){const d=new Date(s);if(!isNaN(d))return d.toISOString().slice(0,10);return new Date().toISOString().slice(0,10)}
 function prettyDate(s){const d=new Date(s+"T12:00:00");return d.toLocaleDateString("en-NZ",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
 function closeTxModal(){txModal.style.display="none"}
-function saveTransaction(){const ai=Number(txAccount.value),name=txDescription.value.trim(),amt=Number(txAmount.value),date=txDate.value;if(!name||!Number.isFinite(amt)||amt<=0||!date){alert("Enter a description, a valid amount and a date.");return}const signed=txType.value==="credit"?amt:-amt;let target=accounts[ai];if(editing){const oldAcc=accounts[editing.ai];oldAcc.balance-=editing.oldAmount;const oldGroup=oldAcc.tx.find(g=>g.items.some(x=>x.id===editing.id));oldGroup.items=oldGroup.items.filter(x=>x.id!==editing.id);if(!oldGroup.items.length)oldAcc.tx=oldAcc.tx.filter(g=>g!==oldGroup)}target.balance+=signed;let group=target.tx.find(g=>g.date===prettyDate(date));if(!group){group={date:prettyDate(date),items:[]};target.tx.push(group)}group.items.push({id:editing.id,name,amount:signed})}else{target.balance+=signed;let group=target.tx.find(g=>g.date===prettyDate(date));if(!group){group={date:prettyDate(date),items:[]};target.tx.push(group)}group.items.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,amount:signed})}accounts.forEach(a=>a.tx.sort((x,y)=>new Date(y.date)-new Date(x.date)));save();closeTxModal();renderAccounts();if(accountScreen.classList.contains("show")){currentAccount=Number(txAccount.value);accountTitle.textContent=accounts[currentAccount].name;renderTransactions()}}
+function saveTransaction(){
+ const ai=Number(txAccount.value),name=txDescription.value.trim(),amt=Number(txAmount.value),date=txDate.value;
+ if(!name||!Number.isFinite(amt)||amt<=0||!date){alert("Enter a description, a valid amount and a date.");return}
+ const signed=txType.value==="credit"?amt:-amt;
+ if(editing){
+  const oldAcc=accounts[editing.ai];
+  oldAcc.balance-=editing.oldAmount;
+  const oldGroup=oldAcc.tx.find(g=>g.items.some(x=>x.id===editing.id));
+  if(oldGroup){oldGroup.items=oldGroup.items.filter(x=>x.id!==editing.id);if(!oldGroup.items.length)oldAcc.tx=oldAcc.tx.filter(g=>g!==oldGroup)}
+ }
+ const target=accounts[ai];
+ target.balance+=signed;
+ let group=target.tx.find(g=>g.date===prettyDate(date));
+ if(!group){group={date:prettyDate(date),items:[]};target.tx.push(group)}
+ group.items.push({id:editing?editing.id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),name,amount:signed});
+ accounts.forEach(a=>a.tx.sort((x,y)=>new Date(y.date)-new Date(x.date)));
+ save();closeTxModal();renderAccounts();
+ if(accountScreen.classList.contains("show")){currentAccount=ai;accountTitle.textContent=accounts[ai].name;renderTransactions()}
+ editing=null;
+}
 function deleteTransaction(){if(!editing)return;const a=accounts[editing.ai];a.balance-=editing.oldAmount;const g=a.tx.find(g=>g.items.some(x=>x.id===editing.id));g.items=g.items.filter(x=>x.id!==editing.id);if(!g.items.length)a.tx=a.tx.filter(x=>x!==g);save();closeTxModal();renderAccounts();if(accountScreen.classList.contains("show")){currentAccount=editing.ai;renderTransactions()}editing=null}
 function transfer(){const amount=Number(transferAmount.value),f=from.value,t=to.value;if(amount>0&&f!==t){const a=accounts.find(x=>x.name===f),b=accounts.find(x=>x.name===t);if(a.balance>=amount){a.balance-=amount;b.balance+=amount;const today=prettyDate(new Date().toISOString().slice(0,10));a.tx.unshift({date:today,items:[{id:String(Date.now()),name:"Transfer to "+t,amount:-amount}]});b.tx.unshift({date:today,items:[{id:String(Date.now()+1),name:"Transfer from "+f,amount:amount}]});save();renderAccounts();alert("Demo transfer completed");showAccounts()}else alert("Insufficient demo balance")}}
 renderAccounts();
